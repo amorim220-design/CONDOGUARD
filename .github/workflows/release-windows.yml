@@ -20,10 +20,9 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '22'
-          cache: 'npm'
 
       - name: Instalar dependências do projeto
-        run: npm ci
+        run: npm install --no-audit --no-fund
 
       - name: Executar testes unitários e snapshots SQLite
         run: npm test
@@ -33,9 +32,6 @@ jobs:
 
       - name: Compilar interface web offline
         run: npm run build
-
-      - name: Instalar empacotador Windows (Electron + electron-builder)
-        run: npm install --no-save electron electron-builder
 
       - name: Gerar instalador Windows (.exe NSIS)
         run: npm run build:win
@@ -47,6 +43,15 @@ jobs:
             $hash = (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower()
             "$hash  $($_.Name)"
           } | Out-File -FilePath release\SHA256SUMS.txt -Encoding utf8
+
+      - name: Disponibilizar instalador para download
+        uses: actions/upload-artifact@v4
+        with:
+          name: CondoGuard-Portaria-Windows
+          path: |
+            release/*.exe
+            release/SHA256SUMS.txt
+          if-no-files-found: error
 
       - name: Publicar versão no GitHub Releases (Repositório Privado)
         if: startsWith(github.ref, 'refs/tags/v')
