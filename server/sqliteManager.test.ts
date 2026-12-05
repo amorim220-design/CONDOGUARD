@@ -122,11 +122,13 @@ test('resolveRuntimeConfig adapts BACKUP_MODE=real, sets C:/CondoGuard defaults 
 
   assert.equal(cleanWinConfig.backupMode, 'producao');
   assert.equal(cleanWinConfig.bindHost, '127.0.0.1');
+  assert.equal(resolveRuntimeConfig({ HOST: '0.0.0.0', PORT: '3456' }, { platform: 'win32', existsSync: () => false }).bindHost, '127.0.0.1');
+  assert.equal(resolveRuntimeConfig({ PORT: '3456' }, { platform: 'win32', existsSync: () => false }).googleDrive.redirectUri, 'http://127.0.0.1:3456/api/oauth/google/callback');
   assert.equal(cleanWinConfig.windowsAgentHost, '127.0.0.1');
   assert.equal(cleanWinConfig.googleDrive.targetFolder, 'CondoGuard Portaria - Backups');
   assert.equal(
     cleanWinConfig.googleDrive.redirectUri,
-    'https://condoguard.example.run.app/api/oauth/google/callback'
+    'http://127.0.0.1:3000/api/oauth/google/callback'
   );
   assert.equal(cleanWinConfig.googleDrive.readyForAdminLinking, true);
   assert.equal(cleanWinConfig.directories.autoResolved, true);

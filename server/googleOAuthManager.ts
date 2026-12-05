@@ -481,6 +481,9 @@ export class GoogleOAuthManager {
       throw new Error('Nenhuma autenticação pendente de confirmação foi encontrada. Inicie o fluxo novamente.');
     }
 
+    if (flow.pending.matchesExpectedEmail === false) {
+      throw new Error('A conta autenticada não corresponde ao e-mail institucional informado. Troque de conta.');
+    }
     const { accountEmail, accountDisplayName, quota, tokens } = flow.pending;
     this.vault.saveTokens(tokens);
     this.sqlite.saveConfirmedDriveLink({

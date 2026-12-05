@@ -95,7 +95,7 @@ export function resolveRuntimeConfig(
     platform !== 'win32' && Boolean(env.APP_URL?.trim()) && env.APP_URL!.includes('.run.app');
   const bindHost =
     platform === 'win32'
-      ? explicitHost || '127.0.0.1'
+      ? '127.0.0.1'
       : runningInCloudContainer && (!explicitHost || explicitHost === '127.0.0.1')
         ? '0.0.0.0'
         : explicitHost || '0.0.0.0';
@@ -198,7 +198,7 @@ export function resolveRuntimeConfig(
   // Resolve automaticamente GOOGLE_DRIVE_REDIRECT_URI a partir de APP_URL caso não informado explicitamente
   const explicitRedirectUri = (env.GOOGLE_DRIVE_REDIRECT_URI ?? '').trim();
   const appUrl = (env.APP_URL ?? '').trim().replace(/\/+$/, '');
-  const redirectUri = explicitRedirectUri || (appUrl ? `${appUrl}/api/oauth/google/callback` : '');
+  const redirectUri = explicitRedirectUri || (platform === 'win32' ? `http://127.0.0.1:${port}/api/oauth/google/callback` : appUrl ? `${appUrl}/api/oauth/google/callback` : '');
 
   const rawTargetFolder = (env.GOOGLE_DRIVE_TARGET_FOLDER ?? '').trim();
   const targetFolder = rawTargetFolder || DEFAULT_GOOGLE_DRIVE_TARGET_FOLDER;
