@@ -1,11 +1,12 @@
 appId: br.com.condoguard.portaria
 productName: CondoGuard Portaria
+asar: false
 copyright: Copyright © 2026 CondoGuard Portaria
 directories:
   output: release
 files:
   - dist/**/*
-  - server.ts
+  - server.mjs
   - server/**/*
   - desktop/main.cjs
   - package.json
@@ -20,7 +21,7 @@ win:
     - target: nsis
       arch:
         - x64
-  artifactName: "${productName}-Setup-${version}-${arch}.${ext}"
+  artifactName: "CondoGuard-Portaria-Setup-${version}-${arch}.${ext}"
 nsis:
   oneClick: false
   perMachine: false

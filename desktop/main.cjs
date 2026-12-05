@@ -45,11 +45,12 @@ function startLocalAgent() {
   const legacyDb = path.join(legacyUserDataDir, 'condoguard_portaria.sqlite');
   const defaultWinDb = 'C:/CondoGuard/Dados/portaria.db';
   const useLegacy = !fs.existsSync(defaultWinDb) && fs.existsSync(legacyDb);
-  const serverEntry = path.join(__dirname, '..', 'server.ts');
+  const serverEntry = path.join(__dirname, '..', 'server.mjs');
 
   agentProcess = spawn(process.execPath, [serverEntry], {
     env: {
       ...process.env,
+      ELECTRON_RUN_AS_NODE: '1',
       NODE_ENV: 'production',
       BACKUP_MODE: process.env.BACKUP_MODE || 'producao',
       HOST: LOCAL_HOST,
@@ -66,6 +67,7 @@ function startLocalAgent() {
         process.env.PORTARIA_RESTORE_DIR ||
         (useLegacy ? path.join(legacyUserDataDir, 'restauracao') : 'C:/CondoGuard/Restauracao'),
     },
+    cwd: path.join(__dirname, '..'),
     stdio: 'inherit',
   });
 }
@@ -144,7 +146,17 @@ async function createWindow() {
   await mainWindow.loadURL(APP_URL);
 }
 
-app.whenReady().then(createWindow);
+if (!app.requestSingleInstanceLock()) {
+  app.quit();
+} else {
+  app.on('second-instance', () => {
+    if (mainWindow) { mainWindow.show(); mainWindow.focus(); }
+  });
+  app.whenReady().then(createWindow).catch((error) => {
+    require('electron').dialog.showErrorBox('CondoGuard Portaria', String(error));
+    app.quit();
+  });
+}
 
 app.on('before-quit', () => {
   isQuitting = true;
