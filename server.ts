@@ -410,7 +410,15 @@ async function startServer() {
 
   app.post('/api/local/drive/authorize-real', adminAuth.requireAdminMiddleware, (req, res) => {
     try {
-      const authorized = Boolean(req.body?.authorized);
+      if (typeof req.body?.authorized !== 'boolean') throw new Error('Autorização deve ser um valor booleano.');
+      const authorized = req.body.authorized;
+      if (authorized) {
+        const summary = sqliteManager.getLinkedDriveSummary(runtimeConfig.googleDrive.envClientId);
+        const report = sqliteManager.getLastDriveValidation() as { overallPassed?: boolean; accountEmail?: string; targetFolderId?: string } | null;
+        if (!report?.overallPassed || !summary.targetFolderId || report.targetFolderId !== summary.targetFolderId || report.accountEmail?.toLowerCase() !== summary.accountEmail?.toLowerCase()) {
+          throw new Error('Conclua a validação real da conexão, envio e recuperação na conta e pasta atuais antes de autorizar backups.');
+        }
+      }
       sqliteManager.setRealBackupAuthorized(authorized);
       sqliteManager.recordActivity({
         type: 'sistema',
