@@ -504,7 +504,7 @@ export function AdminGoogleLinkWizard({
                     </button>
                     <button
                       type="button"
-                      disabled={isBusy}
+                      disabled={isBusy || flow.pendingAccount.matchesExpectedEmail === false}
                       onClick={handleConfirmPendingLink}
                       className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg font-medium bg-emerald-600 hover:bg-emerald-700 text-white"
                     >
