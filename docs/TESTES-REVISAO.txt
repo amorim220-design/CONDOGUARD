@@ -1,0 +1,147 @@
+TAP version 13
+# (node:758) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:758) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# Subtest: BackupEngine exposes clean Aguardando vinculacao state before Google Drive linking
+ok 1 - BackupEngine exposes clean Aguardando vinculacao state before Google Drive linking
+  ---
+  duration_ms: 35.615798
+  type: 'test'
+  ...
+# Subtest: BackupEngine performs real incremental scan -> upload -> identical skip -> modified update -> deleted preservation -> verified restore
+ok 2 - BackupEngine performs real incremental scan -> upload -> identical skip -> modified update -> deleted preservation -> verified restore
+  ---
+  duration_ms: 1255.698511
+  type: 'test'
+  ...
+# (node:759) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:759) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# Subtest: LocalTokenVault encrypts OAuth tokens at rest and never stores plaintext tokens
+ok 3 - LocalTokenVault encrypts OAuth tokens at rest and never stores plaintext tokens
+  ---
+  duration_ms: 127.660873
+  type: 'test'
+  ...
+# Subtest: AdminAuthManager restricts config to Administrator and preserves Drive link across Porteiro shifts
+ok 4 - AdminAuthManager restricts config to Administrator and preserves Drive link across Porteiro shifts
+  ---
+  duration_ms: 128.907997
+  type: 'test'
+  ...
+# Subtest: GoogleOAuthManager enforces prompt=select_account consent, pre-confirmation review, dynamic quota, and auto-refresh
+ok 5 - GoogleOAuthManager enforces prompt=select_account consent, pre-confirmation review, dynamic quota, and auto-refresh
+  ---
+  duration_ms: 235.605826
+  type: 'test'
+  ...
+# Subtest: GoogleDriveClient runFullConnectionValidation tests quota, folder creation, round-trip SHA-256 download, 3-case incremental check, and forced refresh
+ok 6 - GoogleDriveClient runFullConnectionValidation tests quota, folder creation, round-trip SHA-256 download, 3-case incremental check, and forced refresh
+  ---
+  duration_ms: 896.996456
+  type: 'test'
+  ...
+# Subtest: Integrated OAuth config wizard encrypts Client Secret, persists Redirect URI & Target Folder, and auto-creates root backup folder on confirmation
+ok 7 - Integrated OAuth config wizard encrypts Client Secret, persists Redirect URI & Target Folder, and auto-creates root backup folder on confirmation
+  ---
+  duration_ms: 286.225288
+  type: 'test'
+  ...
+# (node:760) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:760) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# Subtest: resolveConfinedPath blocks path traversal and unsafe characters
+ok 8 - resolveConfinedPath blocks path traversal and unsafe characters
+  ---
+  duration_ms: 1.471306
+  type: 'test'
+  ...
+# Subtest: LocalSqliteManager preserves pre-existing SQLite database without modifying existing tables or seeding demo tables
+ok 9 - LocalSqliteManager preserves pre-existing SQLite database without modifying existing tables or seeding demo tables
+  ---
+  duration_ms: 49.031371
+  type: 'test'
+  ...
+# Subtest: createConsistentSnapshot produces verified SQLite snapshot + sanitized environment manifest in producao mode
+ok 10 - createConsistentSnapshot produces verified SQLite snapshot + sanitized environment manifest in producao mode
+  ---
+  duration_ms: 60.826996
+  type: 'test'
+  ...
+# Subtest: verifySnapshotById detects file tampering via SHA-256 mismatch
+ok 11 - verifySnapshotById detects file tampering via SHA-256 mismatch
+  ---
+  duration_ms: 22.508316
+  type: 'test'
+  ...
+# Subtest: resolveRuntimeConfig adapts BACKUP_MODE=real, sets C:/CondoGuard defaults on clean Windows, adapts HOST on Linux, and preserves existing legacy DB
+ok 12 - resolveRuntimeConfig adapts BACKUP_MODE=real, sets C:/CondoGuard defaults on clean Windows, adapts HOST on Linux, and preserves existing legacy DB
+  ---
+  duration_ms: 1.274711
+  type: 'test'
+  ...
+# Subtest: LocalSqliteManager persists initial setup configuration, tracked files, and targetFolderId across reopen
+ok 13 - LocalSqliteManager persists initial setup configuration, tracked files, and targetFolderId across reopen
+  ---
+  duration_ms: 22.534926
+  type: 'test'
+  ...
+# (node:791) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: computeStorageSummary dynamically computes space for arbitrary real cloud quotas (including 2 TB institutional plan)
+ok 14 - computeStorageSummary dynamically computes space for arbitrary real cloud quotas (including 2 TB institutional plan)
+  ---
+  duration_ms: 0.785417
+  type: 'test'
+  ...
+# Subtest: computeIncrementalSavings accurately computes transfer savings percentage
+ok 15 - computeIncrementalSavings accurately computes transfer savings percentage
+  ---
+  duration_ms: 0.143746
+  type: 'test'
+  ...
+# Subtest: resolveRemoteFolderTimestamp updates ONLY when execution is concluido AND integrityVerified
+ok 16 - resolveRemoteFolderTimestamp updates ONLY when execution is concluido AND integrityVerified
+  ---
+  duration_ms: 0.169945
+  type: 'test'
+  ...
+# Subtest: computeDashboardMetrics maintains strict mutually exclusive file counts and real disconnected state
+ok 17 - computeDashboardMetrics maintains strict mutually exclusive file counts and real disconnected state
+  ---
+  duration_ms: 0.410135
+  type: 'test'
+  ...
+# Subtest: evaluateDynamicAlerts reports Aguardando vinculacao when disconnected and exact 80/90/95 thresholds when connected
+ok 18 - evaluateDynamicAlerts reports Aguardando vinculacao when disconnected and exact 80/90/95 thresholds when connected
+  ---
+  duration_ms: 0.813579
+  type: 'test'
+  ...
+# Subtest: filterTimeSeriesByPeriod and computeCategoryDistribution compute exact real totals
+ok 19 - filterTimeSeriesByPeriod and computeCategoryDistribution compute exact real totals
+  ---
+  duration_ms: 1.504305
+  type: 'test'
+  ...
+# Subtest: syncRemoteFoldersWithFiles reconciles folder counts with tracked files
+ok 20 - syncRemoteFoldersWithFiles reconciles folder counts with tracked files
+  ---
+  duration_ms: 0.564596
+  type: 'test'
+  ...
+# Subtest: Brazilian formatting helpers and schedule calculator work cleanly
+ok 21 - Brazilian formatting helpers and schedule calculator work cleanly
+  ---
+  duration_ms: 0.405098
+  type: 'test'
+  ...
+1..21
+# tests 21
+# suites 0
+# pass 21
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2044.233022

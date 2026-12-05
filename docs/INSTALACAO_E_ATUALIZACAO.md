@@ -16,7 +16,7 @@ git clone https://github.com/<ORGANIZACAO>/<REPOSITORIO-PRIVADO>.git
 cd <REPOSITORIO-PRIVADO>
 
 # 2. Instalar dependências
-npm ci
+npm install
 
 # 3. Criar arquivo de configuração local (sem versionar no Git)
 Copy-Item .env.example .env
