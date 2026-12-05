@@ -1,0 +1,35 @@
+appId: br.com.condoguard.portaria
+productName: CondoGuard Portaria
+copyright: Copyright © 2026 CondoGuard Portaria
+directories:
+  output: release
+files:
+  - dist/**/*
+  - server.ts
+  - server/**/*
+  - desktop/main.cjs
+  - package.json
+  - "!data/**"
+  - "!**/*.sqlite*"
+  - "!**/*.db*"
+  - "!.env*"
+extraMetadata:
+  main: desktop/main.cjs
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  artifactName: "${productName}-Setup-${version}-${arch}.${ext}"
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: CondoGuard Portaria
+  language: 1046
+publish:
+  - provider: github
+    private: true
+    releaseType: release

@@ -1,0 +1,6 @@
+{
+  "name": "CondoGuard Portaria — Central de Backup",
+  "description": "Central profissional de gerenciamento de armazenamento em nuvem e backup incremental para sistemas de portaria e administração condominial.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

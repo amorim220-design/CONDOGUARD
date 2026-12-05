@@ -1,0 +1,62 @@
+name: Release Instalador Windows (Privado)
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows-installer:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout do repositório privado
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Instalar dependências do projeto
+        run: npm ci
+
+      - name: Executar testes unitários e snapshots SQLite
+        run: npm test
+
+      - name: Verificar tipagem TypeScript
+        run: npm run lint
+
+      - name: Compilar interface web offline
+        run: npm run build
+
+      - name: Instalar empacotador Windows (Electron + electron-builder)
+        run: npm install --no-save electron electron-builder
+
+      - name: Gerar instalador Windows (.exe NSIS)
+        run: npm run build:win
+
+      - name: Gerar checksums SHA-256 dos artefatos
+        shell: pwsh
+        run: |
+          Get-ChildItem -Path release\*.exe | ForEach-Object {
+            $hash = (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower()
+            "$hash  $($_.Name)"
+          } | Out-File -FilePath release\SHA256SUMS.txt -Encoding utf8
+
+      - name: Publicar versão no GitHub Releases (Repositório Privado)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            release/*.exe
+            release/SHA256SUMS.txt
+          generate_release_notes: true
+          draft: false
+          prerelease: false
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

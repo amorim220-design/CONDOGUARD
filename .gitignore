@@ -1,0 +1,67 @@
+# Dependências e builds
+node_modules/
+build/
+dist/
+dist-electron/
+release/
+out/
+coverage/
+*.tsbuildinfo
+
+# Logs e arquivos temporários do sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+npm-debug.log*
+
+# Variáveis de ambiente e segredos (NUNCA versionar)
+.env
+.env.*
+!.env.example
+
+# Credenciais, tokens OAuth, cofre local e chaves de criptografia (NUNCA versionar)
+vault/
+.machine_seal.key
+*credentials*.json
+*client_secret*.json
+*token*.json
+oauth*.json
+google-drive-auth*.json
+admin_secrets*
+*.key
+*.pem
+*.pfx
+*.p12
+*.crt
+*.secret
+*.enc
+
+# Bancos de dados SQLite de produção e snapshots locais (NUNCA versionar)
+data/
+snapshots/
+backups_locais/
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+*.db
+*.db-wal
+*.db-shm
+*.bak
+
+# Dados reais de moradores, fotografias, CFTV e documentos da portaria (NUNCA versionar)
+moradores/
+visitantes/
+fotos/
+documentos/
+cftv/
+encomendas/
+arquivos_portaria/
+uploads/
+*.mp4
+*.avi
+*.mkv
+
+# Ferramentas de automação local
+.playwright-cli/
